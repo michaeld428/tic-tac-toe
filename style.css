@@ -1,0 +1,178 @@
+:root {
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.08);
+  --x: #0071e3;
+  --o: #ff375f;
+  --win-bg: #e8f8ee;
+  --win: #1f9d55;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --text: #f5f5f7;
+    --muted: #98989d;
+    --line: rgba(255, 255, 255, 0.1);
+    --x: #0a84ff;
+    --o: #ff375f;
+    --win-bg: #12331f;
+    --win: #30d158;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+}
+
+.app {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+header { text-align: center; }
+
+h1 {
+  margin: 0 0 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  font-size: clamp(32px, 9vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.5em;
+  font-size: 19px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.status.done { color: var(--text); font-weight: 600; }
+
+.mark { font-weight: 700; }
+.mark-x { color: var(--x); }
+.mark-o { color: var(--o); }
+
+.board {
+  width: min(100%, 52vh);
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+  background: var(--card);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.cell {
+  appearance: none;
+  border: none;
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  min-width: 0;
+  min-height: 0;
+  font-size: clamp(36px, min(16vw, 9vh), 72px);
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.12s ease;
+}
+
+.cell:hover:not(:disabled) { background: var(--line); }
+.cell:active:not(:disabled) { transform: scale(0.96); }
+.cell:disabled { cursor: default; }
+.cell:focus-visible { outline: 3px solid var(--x); outline-offset: 2px; }
+
+.cell.x { color: var(--x); }
+.cell.o { color: var(--o); }
+
+.cell span { animation: pop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+.cell.win {
+  background: var(--win-bg);
+  animation: pulse 0.5s ease;
+}
+.cell.win.x, .cell.win.o { color: var(--win); }
+
+.board.over .cell:not(.win) { opacity: 0.45; }
+
+@keyframes pop {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.05); }
+}
+
+.scores {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.score {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+}
+.score .label { color: var(--muted); font-weight: 600; }
+.score strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+
+.play-again {
+  appearance: none;
+  border: none;
+  border-radius: 980px;
+  background: var(--x);
+  color: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.12s ease;
+}
+.play-again:hover { opacity: 0.88; }
+.play-again:active { transform: scale(0.97); }
+.play-again:focus-visible { outline: 3px solid var(--x); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
